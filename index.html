@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Itinerary Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✈️ Travel Itinerary Generator</h1>
+            <p>Plan your perfect trip with AI-powered itinerary generation</p>
+        </div>
+
+        <form id="itineraryForm" class="form-container">
+            <div class="form-section">
+                <h2>Trip Details</h2>
+                
+                <div class="form-group">
+                    <label for="startingLocation">Starting Location *</label>
+                    <input type="text" id="startingLocation" name="startingLocation" required 
+                           placeholder="e.g., New York, NY">
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Destination / Location *</label>
+                    <input type="text" id="destination" name="destination" required 
+                           placeholder="e.g., Paris, France">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="numberOfDays">Number of Days *</label>
+                        <input type="number" id="numberOfDays" name="numberOfDays" required 
+                               min="1" max="365" placeholder="e.g., 7">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Budget (USD) *</label>
+                        <input type="number" id="budget" name="budget" required 
+                               min="0" step="0.01" placeholder="e.g., 5000">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modeOfTravel">Mode of Travel *</label>
+                        <select id="modeOfTravel" name="modeOfTravel" required>
+                            <option value="">Select mode of travel</option>
+                            <option value="bus">Bus</option>
+                            <option value="train">Train</option>
+                            <option value="flight">Flight</option>
+                            <option value="car">Car</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numberOfTravelers">Number of Travelers *</label>
+                        <input type="number" id="numberOfTravelers" name="numberOfTravelers" required 
+                               min="1" max="50" placeholder="e.g., 2">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Contact Information</h2>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="your.email@example.com">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Additional Preferences (Optional)</h2>
+                
+                <div class="form-group">
+                    <label for="preferences">Additional Preferences</label>
+                    <textarea id="preferences" name="preferences" rows="4" 
+                              placeholder="e.g., Prefer budget-friendly options, interested in museums and local cuisine, vegetarian diet, etc."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="submitBtn" class="submit-btn">
+                    <span class="btn-text">Generate Itinerary</span>
+                    <span class="btn-loader" style="display: none;">⏳ Generating...</span>
+                </button>
+            </div>
+
+            <div id="message" class="message" style="display: none;"></div>
+            <div id="emailStatus" class="email-status" style="display: none;"></div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

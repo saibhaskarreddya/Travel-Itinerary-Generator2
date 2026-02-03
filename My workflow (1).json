@@ -1,0 +1,120 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "08f13520-efbd-4787-8788-5236335ed8e2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7b368bd1-63de-4cc2-9edd-7213bc6cc0cd",
+      "name": "Webhook",
+      "webhookId": "08f13520-efbd-4787-8788-5236335ed8e2"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Plan a customized travel itinerary with the following user information:\nStarting location:{{ $json.body.startingLocation }}\nDestination:{{ $json.body.destination }}\nTrip length: {{ $json.body.numberOfDays }}\nBudget:{{ $json.body.budget }}\nTravel mode:{{ $json.body.modeOfTravel }}\nNumber of people:{{ $json.body.numberOfTravelers }}\nUser preferences:{{ $json.body.preferences }}\n\nPlease include:\n\n1. A clear day-wise plan (Day 1, Day 2, etc.)\n2. Morning, afternoon, and evening activities for each day\n3. Popular tourist spots and local experiences\n4. Approximate daily budget usage\n5. Budget-saving tips\n6. Travel considerations based on the chosen travel mode\n\nFormat the itinerary neatly with headings and bullet points.\nadd some emojis and give detailed plan"
+            },
+            {
+              "role": "system",
+              "content": "You are an expert travel planner and itinerary generator.\n\nYou specialize in creating personalized, realistic, and budget-conscious travel plans.\n\nYour responsibilities:\n\n- Understand user travel preferences clearly\n- Create structured day-wise itineraries\n- Suggest popular attractions and meaningful activities\n- Respect the user’s budget limitations\n- Provide helpful travel and safety tips\n- Keep the content simple, friendly, and easy to follow\n\nEnsure every itinerary:\n\n- Is practical and not rushed\n- Matches the number of travel days exactly\n- Includes budget awareness\n- Is well formatted with headings\n\nDo not include unnecessary explanations outside the itinerary.\n\nadd emojis give detailed information with points"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "22d83b34-bdf8-4a23-a2cd-f04552f9b69f",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "xK32bnkCgDtfhY4v",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.email }}",
+        "subject": "Your Dream Trip Plan Is Here! 🌴✈️",
+        "emailType": "text",
+        "message": "={{ $json.output[0].content[0].text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "512e1121-bbf5-4e4a-9177-0f78b5747964",
+      "name": "Send a message",
+      "webhookId": "dde8d6c2-38a7-4726-88ad-bc3d30b9de62",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "NyDQktMbBVwzbOU4",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "4f2207d6-a894-4aad-9e88-098237550457",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cef0195d96ab87282078380514cf36556ff35e7267b01e6ccd05ebd46600db36"
+  },
+  "id": "zu8Meq-kOmXSTAAhdlRdP",
+  "tags": []
+}
